@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#080A0F"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="rgba(56, 189, 248, 0.3)" stroke-width="2"/>
+  <path d="M32 14L16 48H25L28 41H36L39 48H48L32 14Z" fill="url(#paint0_linear)"/>
+  <path d="M30 35L32 28L34 35H30Z" fill="#080A0F"/>
+  <circle cx="32" cy="20" r="3" fill="#38BDF8" filter="url(#glow)"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="16" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="glow" x="25" y="13" width="14" height="14" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>

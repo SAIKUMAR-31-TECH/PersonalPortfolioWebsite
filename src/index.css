@@ -1,0 +1,901 @@
+@import "tailwindcss";
+
+:root {
+  /* Hero Typography (Preserved) */
+  --font-display-hero: 'Instrument Serif', Georgia, serif;
+  --font-mono-hero: 'JetBrains Mono', Consolas, monospace;
+
+  /* Redesigned Premium Typography System for Remaining Sections */
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono-tech: 'IBM Plex Mono', Consolas, monospace;
+
+  /* Base mappings */
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-mono-tech);
+
+  --bg-primary: #120703;
+  --bg-secondary: #1f0c05;
+  --text-primary: #FDFDFD;
+  --text-secondary: #D4B29E;
+  --accent: #E07A38;
+  --accent-glow: rgba(224, 122, 56, 0.20);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(224, 122, 56, 0.40);
+
+  --card-bg: rgba(28, 14, 8, 0.84);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-hover-border: rgba(224, 122, 56, 0.45);
+  --card-hover-glow: rgba(224, 122, 56, 0.20);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme {
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-body);
+  }
+
+  /* Headings default to Space Grotesk outside hero */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+}
+
+/* Home Section strictly preserves Instrument Serif and JetBrains Mono */
+#hero h1,
+#hero h2,
+#hero h3,
+#hero .font-display,
+#hero .font-serif,
+#hero .font-editorial {
+  font-family: var(--font-display-hero) !important;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+#hero nav a,
+#hero nav button,
+#hero .font-mono,
+#hero .label-mono {
+  font-family: var(--font-mono-hero) !important;
+  letter-spacing: 0.18em !important;
+}
+
+/* Non-Hero Sections: Clean, Modern Space Grotesk Headings */
+section:not(#hero) h1,
+section:not(#hero) h2,
+section:not(#hero) h3,
+section:not(#hero) h4,
+section:not(#hero) h5,
+section:not(#hero) h6,
+section:not(#hero) .font-heading,
+.font-heading {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+section:not(#hero) .font-display {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+/* Technical Monospace Labels in Sections 2-7 use IBM Plex Mono */
+section:not(#hero) .label-mono,
+section:not(#hero) .font-mono,
+section:not(#hero) .tag-mono,
+section:not(#hero) code,
+section:not(#hero) pre {
+  font-family: var(--font-mono-tech) !important;
+  letter-spacing: 0.08em;
+}
+
+/* Custom Typography Helpers */
+.font-heading,
+.font-modern {
+  font-family: var(--font-heading);
+}
+
+.font-body,
+.font-sans {
+  font-family: var(--font-body);
+}
+
+.font-mono,
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Small uppercase labels outside hero */
+section:not(#hero) .uppercase.font-mono,
+section:not(#hero) .font-mono.uppercase,
+section:not(#hero) p.font-mono.uppercase,
+section:not(#hero) span.font-mono.uppercase {
+  font-family: var(--font-mono-tech) !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* Cinematic High-Contrast Glassmorphism */
+.glass-panel {
+  background: rgba(28, 14, 8, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(224, 122, 56, 0.45);
+  background: rgba(36, 17, 10, 0.92);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6), 0 0 25px -5px rgba(224, 122, 56, 0.20);
+}
+
+.glass-card-subtle {
+  background: rgba(24, 12, 7, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.transform-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Glow & Ambient Lighting Effects */
+.horizon-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(224, 122, 56, 0.16) 0%, rgba(180, 80, 30, 0.05) 40%, transparent 80%);
+}
+
+.mesh-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.mesh-radial-mask {
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 50%, transparent 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120703;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2c1207;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e07a38;
+}
+
+/* Subtle breathing animation for status indicator */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(0.96);
+    box-shadow: 0 0 4px rgba(52, 211, 153, 0.2);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Card Hover Lift & Subtle Glow Effect */
+.card,
+.glass-panel,
+.glass-card-subtle {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+
+.card:hover,
+.glass-panel:hover,
+.glass-card-subtle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px -6px rgba(224, 122, 56, 0.20);
+  border-color: rgba(224, 122, 56, 0.45);
+}
+
+.comet-card-core > .glass-panel:hover,
+.comet-card-core > .glass-card-subtle:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Nav Underline Effect */
+.nav-link,
+nav a,
+nav button {
+  position: relative;
+}
+
+.nav-link::after,
+nav a::after,
+nav button::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 999px;
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+nav a:hover::after,
+nav button:hover::after,
+.nav-link.active::after,
+nav a.active::after,
+nav button.active::after {
+  width: 60%;
+}
+
+/* Button Hover Lift & Glow Effect */
+button,
+.btn-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:hover,
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(224, 122, 56, 0.35);
+}
+
+button:active,
+.btn-hover:active {
+  transform: translateY(0);
+}
+
+/* Lenis Smooth Scroll Recommended Base */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card,
+  .card:hover,
+  .glass-panel,
+  .glass-panel:hover,
+  .glass-card-subtle,
+  .glass-card-subtle:hover,
+  button,
+  button:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+#hero-stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: clamp(540px, 88vh, 880px);
+  aspect-ratio: 16 / 9;
+  max-width: 100vw;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.55) 53%, #000 63%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 10%, #000 22%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.55) 53%, #000 63%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 10%, #000 22%, #000 100%);
+  mask-composite: intersect;
+  transition: opacity 0.4s ease;
+}
+#hero-stage video,
+#hero-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+/* ========================================================
+   CINEMATIC AMBIENT & BACKGROUND ANIMATION KEYFRAMES
+   ======================================================== */
+@keyframes ambientDrift1 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(30px, -24px) scale(1.06);
+  }
+  100% {
+    transform: translate(-20px, 16px) scale(0.97);
+  }
+}
+
+@keyframes ambientDrift2 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-35px, 25px) scale(1.08);
+  }
+  100% {
+    transform: translate(25px, -18px) scale(0.95);
+  }
+}
+
+@keyframes rayBreatheSlow {
+  0%, 100% {
+    opacity: 0.14;
+    transform: rotate(-14deg) scaleY(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: rotate(-10deg) scaleY(1.06);
+  }
+}
+
+@keyframes waveFlowSlow {
+  0% {
+    transform: translateX(-8%) scaleY(1);
+  }
+  50% {
+    transform: translateX(8%) scaleY(1.08);
+  }
+  100% {
+    transform: translateX(-8%) scaleY(1);
+  }
+}
+
+@keyframes verticalBeamPulse {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes subtleFloatReflect {
+  0%, 100% {
+    opacity: 0.20;
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(15px, -12px) scale(1.12);
+  }
+}
+
+.animate-drift-slow-1 {
+  animation: ambientDrift1 22s ease-in-out infinite alternate;
+}
+
+.animate-drift-slow-2 {
+  animation: ambientDrift2 26s ease-in-out infinite alternate;
+}
+
+.animate-ray-breathe {
+  animation: rayBreatheSlow 18s ease-in-out infinite;
+}
+
+.animate-wave-flow {
+  animation: waveFlowSlow 24s ease-in-out infinite;
+}
+
+.animate-vertical-beam {
+  animation: verticalBeamPulse 14s ease-in-out infinite alternate;
+}
+
+.animate-subtle-reflect {
+  animation: subtleFloatReflect 16s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift-slow-1,
+  .animate-drift-slow-2,
+  .animate-ray-breathe,
+  .animate-wave-flow,
+  .animate-vertical-beam,
+  .animate-subtle-reflect {
+    animation: none !important;
+  }
+}
+
+/* ========================================================
+   SECTION 3D PARALLAX, TILT & DECORATIVE DEPTH SYSTEM
+   ======================================================== */
+.s3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.in3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* 3D Tilt Card Effect */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.tilt:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 30px -5px rgba(224, 122, 56, 0.25);
+}
+
+/* 3D Pop Element on Card Title */
+.pop {
+  transform: translateZ(28px);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+}
+
+/* 3D Floating Decorative Elements */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+  opacity: 0.75;
+}
+
+.deco i {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.22), rgba(224, 122, 56, 0.15) 55%, rgba(133, 74, 50, 0.05) 85%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.deco.ring i {
+  background: transparent;
+  border: 2px solid rgba(224, 122, 56, 0.35);
+  box-shadow: 0 0 24px rgba(224, 122, 56, 0.2), inset 0 0 16px rgba(224, 122, 56, 0.1);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* 3D Interactive Button */
+.btn {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: translateY(-2px) translateZ(14px);
+}
+
+.btn:active {
+  transform: translateY(0) translateZ(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s3d,
+  .in3d,
+  .tilt,
+  .pop,
+  .deco,
+  .btn {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================================
+   FAIL-OPEN SECTION BASE & JONATHAN-INSPIRED MOTION PRIMITIVES
+   ======================================================== */
+section:not(#hero) {
+  background-color: transparent !important;
+}
+
+main {
+  background-color: transparent !important;
+}
+
+/* CometCard — Perspective 3D shell with warm copper bezel */
+.comet-card-wrap {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+  width: 100%;
+}
+
+.comet-card-shell {
+  width: 100%;
+  background: rgba(224, 122, 56, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  padding: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 170, 0.08),
+    0 18px 40px -16px rgba(0, 0, 0, 0.65);
+  transition: border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comet-card-wrap:hover .comet-card-shell {
+  border-color: rgba(224, 122, 56, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 170, 0.14),
+    0 24px 50px -18px rgba(0, 0, 0, 0.78);
+}
+
+.comet-card-core {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ScrollScrambleText — layout-stable glyph stamp with copper hairline tick */
+.scramble {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: clamp(12px, 1.2vw, 18px);
+}
+
+.scramble-tick {
+  flex: 0 0 auto;
+  width: clamp(24px, 3vw, 44px);
+  height: 2px;
+  background: #e07a38;
+  opacity: 0.9;
+  transform-origin: left center;
+  transition: opacity 0.35s ease;
+}
+
+.scramble-tick.is-stamping {
+  animation: scramble-tick-blink 0.11s steps(1, end) infinite;
+}
+
+@keyframes scramble-tick-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.18; }
+}
+
+.scramble-stage {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scramble-sizer {
+  visibility: hidden;
+  display: inline-block;
+}
+
+.scramble-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .scramble {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .scramble-tick {
+    width: 20px;
+  }
+  .scramble-live {
+    white-space: normal;
+  }
+}
+
+/* Matter.js GravityPit — warm copper/espresso physics playground */
+.gravity-pit {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(18, 8, 4, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 170, 0.08),
+    0 18px 40px -16px rgba(0, 0, 0, 0.7);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 767px) {
+  .gravity-pit {
+    height: 460px;
+  }
+}
+
+.gravity-pit.physics-active {
+  cursor: grab;
+}
+
+.gravity-pit.physics-active:active {
+  cursor: grabbing;
+}
+
+.gravity-hint {
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  margin: 0;
+  font-family: var(--font-mono-tech);
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 176, 112, 0.5);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.gravity-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(224, 122, 56, 0.25);
+  background: rgba(34, 16, 8, 0.92);
+  border-radius: 999px;
+  font-family: var(--font-mono-tech);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #f5e6d8;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+  touch-action: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 170, 0.09),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gravity-pit.physics-active .gravity-pill {
+  pointer-events: auto;
+}
+
+.gravity-pit.physics-active .gravity-pill:hover {
+  background: rgba(224, 122, 56, 0.18);
+  border-color: rgba(255, 110, 40, 0.55);
+  color: #ffffff;
+}
+
+.gravity-reset {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  border: 1px solid rgba(224, 122, 56, 0.35);
+  background: rgba(46, 20, 10, 0.95);
+  border-radius: 999px;
+  font-family: var(--font-mono-tech);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #ffb070;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gravity-reset:hover {
+  background: rgba(224, 122, 56, 0.22);
+  border-color: rgba(255, 110, 40, 0.65);
+  color: #ffffff;
+}
+
+/* Terminal cursor blink */
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #e07a38;
+  animation: scramble-tick-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes fadeInFast {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-fast {
+  animation: fadeInFast 0.28s ease-out forwards;
+}
+
+/* React Bits ShinyText — warm copper-amber metallic shimmer */
+@keyframes shinyCopperSweep {
+  0% { background-position: 150% center; }
+  100% { background-position: -50% center; }
+}
+
+.shiny-copper-text {
+  background: linear-gradient(
+    115deg,
+    #d69b72 0%,
+    #d69b72 36%,
+    #fff4e8 50%,
+    #ff944d 58%,
+    #d69b72 72%,
+    #d69b72 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinyCopperSweep var(--shiny-duration, 4.2s) linear infinite;
+}
+
+/* Motion Primitives BorderBeam — traveling warm copper perimeter pulse */
+@keyframes borderBeamTravel {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+.border-beam-runner {
+  position: absolute;
+  border-radius: 9999px;
+  offset-path: rect(0% 100% 100% 0% round 22px);
+  animation: borderBeamTravel 10s linear infinite;
+  opacity: 0.78;
+}
+
+/* Lorenzo Lottici "tendina" soft-feathered curtain mask reveal */
+.curtain-reveal {
+  -webkit-mask-image: linear-gradient(to top, #000 33.3%, transparent 66.6%);
+  mask-image: linear-gradient(to top, #000 33.3%, transparent 66.6%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-position: 0% 100%;
+  mask-position: 0% 100%;
+}
+
+.tactile-press {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tactile-press:hover {
+  box-shadow: 0 10px 26px -10px rgba(224, 122, 56, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet-card-wrap {
+    transform: none !important;
+    will-change: auto;
+  }
+  .curtain-reveal {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .scramble-tick,
+  .terminal-cursor,
+  .shiny-copper-text,
+  .border-beam-runner {
+    animation: none !important;
+  }
+  .border-beam-host {
+    display: none;
+  }
+}
