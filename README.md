@@ -12,7 +12,7 @@ Built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, **GSAP
 2. **About (`#about`)** — Staggered editorial layout featuring studio portrait (`profile-about.jpg`), introduction, and an interactive 3D carousel (`RotatingPillarsCarousel`) of core engineering & creative pillars.
 3. **Skills (`#skills`)** — Interactive split-rail architecture (`SkillDiscovery3D`) and physics pit (`GravityPit` via Matter.js) across Web Development, Programming Languages, Databases (`MySQL`, `MongoDB`, `Supabase`), Tools & Platforms, and Design & AI Tools.
 4. **Projects (`#projects`)** — Showcases **Viksit Civifix** (`React`, `Node.js`, `Express.js`, `MongoDB`, `Mongoose` — deployed on Vercel & Render) and **Employee Attendance Tracking System** (`React`, `Vite`, `Tailwind CSS`, `Chart.js`, `JavaScript`).
-5. **Education (`#education`)** — Academic coursework and training at Aurora Higher Education and Research Academy × NIAT.
+5. **Education (`#education`)** — Academic coursework and training at Aurora Higher Education and Research Academy × NIAT (NxtWave of Innovation in Advanced Technologies).
 6. **Experience (`#experience`)** — Frontend Developer Internship at SKDIV Industries Pvt. Ltd.
 7. **Contact (`#contact`)** — Interactive FormSubmit dispatch with validation, confetti feedback, direct email/Gmail compose fallbacks, WhatsApp, GitHub, and LinkedIn links.
 

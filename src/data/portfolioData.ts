@@ -187,7 +187,7 @@ export const EDUCATION_LIST: EducationItem[] = [
     institution: 'Aurora Higher Education and Research Academy',
     degree: 'B.Tech in Computer Science and Engineering (Generative AI Specialization)',
     period: '2025 — 2029',
-    partner: 'In collaboration with NIAT (National Institute of Advanced Technologies)',
+    partner: 'In collaboration with NIAT (NxtWave of Innovation in Advanced Technologies)',
     details: [
       'NIAT Collaborated Program in Advanced Technologies and Generative AI',
       'Rigorous academic curriculum focusing on core Computer Science principles, Data Structures, Algorithms, and specialized Generative AI engineering',
